@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوسام 2026 - بوابة الأرشيف الذكي</title>
+
+    <!-- Font & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        integrity="sha512-dyX0u3Ez0oJzYV+7+QFJmXEwaO2a0lXlTgXg0C9A+ZC9j5TnBupr4sB+Mw/jp2C9n1+x4vKp8i9G3iV7eU9Uw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="site-header">
+        <div class="container nav-wrapper">
+            <a href="/" class="logo">الوسام </a>
+
+            <button class="menu-toggle" id="mobile-menu" aria-label="فتح القائمة" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+
+
+            <ul class="nav-links" id="nav-list">
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+                <li><a href="archive.html" class="nav-archive">الأرشيف الذكي</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Archive Form -->
+    <div class="archive-container container">
+        <div class="archive-card">
+            <div class="archive-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+
+            <h1 class="archive-title">بوابة الأرشيف الذكي</h1>
+            <p class="archive-desc">
+                يرجى إدخال الكود السري الممنوح لكم للوصول إلى ذكرياتكم.
+            </p>
+
+            <form id="archiveForm" class="archive-form">
+                <input type="password" id="archiveCode" placeholder="••••••••" required>
+                <button type="submit">
+                    <i class="fas fa-shield-alt"></i> فتح الأرشيف المرئي
+                </button>
+            </form>
+
+            <p id="errorMessage" class="error-message hidden">
+                الكود غير صحيح، يرجى المحاولة مرة أخرى.
+            </p>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,320 @@
+/* ==================================================
+   Variables
+================================================== */
+:root {
+    --primary: hsl(45, 90%, 55%);
+    --background: hsl(0, 0%, 4%);
+    --card: hsl(0, 0%, 7%);
+    --border: gold;
+    --header-height: 80px;
+    --radius-md: 10px;
+    --transition-fast: 0.3s ease;
+    --transition-medium: 0.4s ease;
+}
+
+/* ==================================================
+   Reset & Global
+================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--background);
+    color: #e5e7eb;
+    line-height: 1.7;
+    direction: rtl;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==================================================
+   Containers
+================================================== */
+.container {
+    width: 100%;
+    padding: 0 15px;
+    margin: 0 auto;
+}
+
+@media (min-width:576px) {
+    .container {
+        max-width: 540px;
+    }
+}
+
+@media (min-width:768px) {
+    .container {
+        max-width: 720px;
+    }
+}
+
+@media (min-width:992px) {
+    .container {
+        max-width: 960px;
+    }
+}
+
+@media (min-width:1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+@media (min-width:1400px) {
+    .container {
+        max-width: 1320px;
+    }
+}
+
+/* ==================================================
+Navbar Global==================================================*/
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    transition: background 0.3s ease;
+}
+
+.site-header.scrolled {
+    background: rgba(10, 10, 10, 0.9);
+    border-bottom: 1px solid gold;
+}
+
+/* Wrapper */
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Logo */
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #f1c40f, #d4ac0d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Links Desktop */
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #f1c40f;
+}
+
+/* Menu Toggle - mobile */
+.menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    color: #f1c40f;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+    position: relative;
+}
+
+/* ==================================================
+   Mobile Navbar
+================================================== */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: rgba(15, 15, 15, 0.95);
+        flex-direction: column;
+        gap: 0;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.4s ease;
+        border-bottom: 1px solid gold;
+        z-index: 1090;
+    }
+
+    .nav-links.show {
+        max-height: 100vh;
+    }
+
+    .nav-links li a {
+        display: block;
+        padding: 16px 20px;
+        border-bottom: 1px solid gold;
+        text-align: center;
+    }
+
+    .nav-links li:last-child a {
+        border-bottom: none;
+    }
+}
+
+
+/* ==================================================
+   Archive Button Desktop Fill
+================================================== */
+@media (min-width:769px) {
+    .nav-archive {
+        border: 2px solid var(--primary);
+        border-radius: var(--radius-md);
+        color: var(--primary);
+        font-weight: 600;
+        padding: 8px 16px;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        transition: color var(--transition-fast);
+    }
+
+
+
+    .nav-archive:hover {
+        background-color: gold;
+    }
+}
+
+/* ==================================================
+   Archive Form Card
+================================================== */
+.archive-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - var(--header-height));
+    padding: 2rem;
+}
+
+.archive-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2.5rem;
+    padding: 2.5rem;
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.archive-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    color: var(--primary);
+}
+
+.archive-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--primary) 0%, #f7d976 50%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.archive-desc {
+    color: #ccc;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.archive-form input {
+    width: 100%;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 0.3em;
+    background: var(--background);
+    color: #fff;
+    transition: all var(--transition-fast);
+}
+
+.archive-form input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+}
+
+.archive-form button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 1rem;
+    font-weight: 700;
+    font-size: 1.3rem;
+    border-radius: 2rem;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--primary), #f7d976);
+    color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all var(--transition-fast);
+}
+
+.archive-form button:hover {
+    transform: scale(1.03);
+}
+
+.error-message {
+    color: red;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+}
